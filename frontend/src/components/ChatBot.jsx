@@ -570,17 +570,21 @@ export const ChatBot = () => {
       {isOpen && (
         <div className="mb-2 sm:mb-3 w-[calc(100vw-24px)] sm:w-[390px] h-[460px] sm:h-[540px] max-h-[calc(100dvh-170px)] sm:max-h-[80vh] rounded-2xl sm:rounded-3xl bg-white border border-[#0D5C3A]/20 shadow-[0_15px_60px_rgba(0,0,0,0.25)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#062D1B] via-[#0D5C3A] to-[#062D1B] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-emerald-900/60">
+          <div className="bg-gradient-to-r from-[#052315] via-[#0D5C3A] to-[#12422C] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-amber-400/40">
             <div className="flex items-center gap-2.5">
               <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-white/10 border border-emerald-400/30 p-1 flex items-center justify-center shadow-inner">
-                  <img
-                    src="/assets/natchiyar_square_logo.png"
-                    alt="Sri Natchiyar"
-                    className="w-full h-full object-contain"
-                  />
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 p-0.5 shadow-md flex items-center justify-center">
+                  <div className="w-full h-full rounded-[14px] bg-[#062D1B] flex items-center justify-center overflow-hidden p-1">
+                    <img
+                      src="/assets/natchiyar_square_logo.png"
+                      alt="Sri Natchiyar"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#25D366] border-2 border-[#062D1B] rounded-full"></span>
+                <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#25D366] border-2 border-[#062D1B] rounded-full flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                </span>
               </div>
 
               <div>
@@ -588,12 +592,13 @@ export const ChatBot = () => {
                   <h3 className="font-serif font-black text-sm text-white tracking-wide leading-none">
                     Sri Natchiyar AI
                   </h3>
-                  <span className="text-[9px] font-extrabold uppercase tracking-wider bg-yellow-400 text-[#062D1B] px-1.5 py-0.2 rounded font-mono">
-                    ASSISTANT
+                  <span className="text-[9px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-400 text-[#062D1B] px-1.5 py-0.2 rounded font-mono shadow-2xs">
+                    2026 ADVISOR
                   </span>
                 </div>
-                <p className="text-[10px] text-emerald-200 font-medium mt-0.5">
-                  Personal Fireworks Shopping Desk • Live
+                <p className="text-[10px] text-amber-200/90 font-medium mt-0.5 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]"></span>
+                  <span>Personal Fireworks Shopping Desk • Live</span>
                 </p>
               </div>
             </div>
@@ -625,10 +630,18 @@ export const ChatBot = () => {
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
+                {msg.sender === 'bot' && (
+                  <div className="flex items-center gap-1.5 mb-1 px-1 text-[10px] font-bold text-[#0D5C3A]">
+                    <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-400 flex items-center justify-center text-[8px] text-[#062D1B] font-black shadow-2xs">
+                      ✨
+                    </span>
+                    <span className="font-serif">Sri Natchiyar AI</span>
+                  </div>
+                )}
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-2xs ${
                     msg.sender === 'user'
-                      ? 'bg-[#0D5C3A] text-white rounded-br-xs'
+                      ? 'bg-gradient-to-r from-[#0D5C3A] via-[#0B5033] to-[#15803D] text-white rounded-br-xs shadow-emerald-950/10'
                       : 'bg-white border border-[#EAE3D6] text-gray-800 rounded-bl-xs'
                   }`}
                 >
@@ -771,12 +784,12 @@ export const ChatBot = () => {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="e.g. I need sparklers, flower pots, under 1000..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#0D5C3A] focus:ring-1 focus:ring-[#0D5C3A]"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-emerald-200/90 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all"
             />
             <button
               type="submit"
               disabled={!inputValue.trim()}
-              className="p-2 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white disabled:opacity-40 disabled:hover:bg-[#0D5C3A] transition-colors shadow-2xs"
+              className="p-2.5 rounded-xl bg-gradient-to-r from-[#0D5C3A] via-[#0E6C44] to-[#D97706] hover:from-[#073822] hover:to-[#B45309] text-white disabled:opacity-40 disabled:hover:from-[#0D5C3A] disabled:hover:to-[#D97706] transition-all shadow-xs cursor-pointer shrink-0"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />
@@ -785,34 +798,85 @@ export const ChatBot = () => {
         </div>
       )}
 
-      {/* Floating Chat Trigger Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Open Sri Natchiyar Fireworks Assistant Chatbot"
-        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#062D1B] via-[#0D5C3A] to-[#15803D] hover:from-[#042013] hover:to-[#0D5C3A] text-white border-2 border-white shadow-[0_6px_25px_rgba(13,92,58,0.5)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
-      >
-        {/* Pulsing ring animation */}
-        <span className="absolute -inset-1 rounded-full bg-emerald-500/30 animate-ping pointer-events-none"></span>
-
-        {/* Unread indicator */}
-        {hasUnread && !isOpen && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
-            <span className="w-1.5 h-1.5 bg-[#062D1B] rounded-full"></span>
-          </span>
+      {/* Floating Chat Trigger with AI Teaser Pill */}
+      <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Floating AI Deals Callout Pill (Hidden when chat is open, visible on tablet/desktop) */}
+        {!isOpen && (
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="group hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#062D1B]/95 via-[#0D5C3A]/95 to-[#15803D]/95 hover:from-[#062D1B] hover:to-[#D97706] text-white border border-amber-400/80 shadow-[0_6px_25px_rgba(217,119,6,0.25)] hover:shadow-[0_8px_30px_rgba(217,119,6,0.45)] transition-all duration-300 hover:scale-105 cursor-pointer"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+            </span>
+            <div className="flex flex-col text-left leading-tight">
+              <span className="text-[11px] font-black text-white flex items-center gap-1 tracking-tight">
+                <span>Sri Natchiyar AI</span>
+                <span className="text-yellow-300 animate-pulse">✨</span>
+              </span>
+              <span className="text-[9px] text-amber-200 font-semibold">
+                Ask Deals &amp; Advice
+              </span>
+            </div>
+            <span className="ml-1 text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-[#062D1B] shadow-2xs font-mono">
+              80% OFF
+            </span>
+          </button>
         )}
 
-        {isOpen ? (
-          <X className="w-6 h-6 text-white transition-transform duration-200 group-hover:rotate-90" />
-        ) : (
-          <div className="relative flex items-center justify-center">
-            {/* Friendly Chat Bubble with Sparkler Bot Accent */}
-            <MessageSquare className="w-6 h-6 text-white stroke-[2.2]" />
-            <Sparkles className="w-3 h-3 text-yellow-300 absolute -top-1.5 -right-1.5 animate-pulse" />
-          </div>
-        )}
+        {/* Floating Chat Trigger Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Open Sri Natchiyar Fireworks Assistant Chatbot"
+          className="group relative flex items-center justify-center w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-tr from-[#052013] via-[#0D5C3A] to-[#D97706] hover:from-[#052013] hover:via-[#09472B] hover:to-[#B45309] text-white ring-2 ring-amber-400/80 border-2 border-white/90 shadow-[0_8px_30px_rgba(217,119,6,0.45),0_0_20px_rgba(13,92,58,0.4)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+        >
+          {/* Ambient festive golden pulse halo */}
+          <span className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-emerald-500/30 via-amber-400/40 to-yellow-400/30 animate-pulse pointer-events-none"></span>
 
-        <span className="sr-only">Toggle Fireworks Assistant Chat</span>
-      </button>
+          {/* Unread indicator */}
+          {hasUnread && !isOpen && (
+            <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-amber-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
+              <span className="w-1.5 h-1.5 bg-[#062D1B] rounded-full animate-ping"></span>
+            </span>
+          )}
+
+          {isOpen ? (
+            <X className="w-6 h-6 text-white transition-transform duration-200 group-hover:rotate-90 stroke-[2.5]" />
+          ) : (
+            <div className="relative flex items-center justify-center">
+              {/* Bespoke Festive AI Fireworks Mascot Icon */}
+              <svg className="w-7 h-7 sm:w-7.5 sm:h-7.5 text-amber-300 drop-shadow-[0_2px_6px_rgba(245,158,11,0.6)] transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
+                {/* Festive 8-point Diwali Starburst with Gold Gradient */}
+                <path
+                  d="M12 1.5L13.8 7.5L19.5 6L16.5 11.5L22 13L16.5 14.5L19.5 20L13.8 18.5L12 24.5L10.2 18.5L4.5 20L7.5 14.5L2 13L7.5 11.5L4.5 6L10.2 7.5L12 1.5Z"
+                  fill="url(#festiveGold)"
+                  stroke="#FFFFFF"
+                  strokeWidth="0.75"
+                />
+                {/* AI Center Core & Smiling Eyes */}
+                <circle cx="12" cy="13" r="3.2" fill="#062D1B" />
+                <circle cx="10.8" cy="12.3" r="0.7" fill="#FDE047" />
+                <circle cx="13.2" cy="12.3" r="0.7" fill="#FDE047" />
+                <path d="M10.8 14C11.1 14.5 11.5 14.8 12 14.8C12.5 14.8 12.9 14.5 13.2 14" stroke="#FDE047" strokeWidth="0.8" strokeLinecap="round" />
+                <defs>
+                  <linearGradient id="festiveGold" x1="2" y1="1.5" x2="22" y2="24.5" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#FDE047" />
+                    <stop offset="0.45" stopColor="#F59E0B" />
+                    <stop offset="1" stopColor="#D97706" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              {/* Twinkling mini-sparkle top accent */}
+              <Sparkles className="w-3.5 h-3.5 text-yellow-200 absolute -top-2 -right-2 animate-bounce [animation-duration:1.8s]" />
+            </div>
+          )}
+
+          <span className="sr-only">Toggle Sri Natchiyar Fireworks Assistant</span>
+        </button>
+      </div>
     </div>
   );
 };
