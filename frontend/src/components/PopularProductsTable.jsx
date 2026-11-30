@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   Minus,
@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import apiService from '../services/api';
 
 const PopularProductsTable = () => {
   const {
@@ -28,7 +29,19 @@ const PopularProductsTable = () => {
   const [sortField, setSortField] = useState('no'); // 'no', 'name', 'price', 'mrp'
   const [sortOrder, setSortOrder] = useState('asc'); // 'asc', 'desc'
   const [currentPage, setCurrentPage] = useState(1);
+  const [productList, setProductList] = useState(products);
   const itemsPerPage = 100; // Display up to 100 products at once; balance goes to pagination
+
+  // Fetch live products dynamically from MongoDB Atlas
+  useEffect(() => {
+    apiService.getProducts().then(res => {
+      if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
+        setProductList(res.data);
+      } else if (Array.isArray(res) && res.length > 0) {
+        setProductList(res);
+      }
+    }).catch(() => {});
+  }, []);
 
   // Category filter tabs matching exact price list 2026
   const categoryTabs = [
@@ -48,7 +61,7 @@ const PopularProductsTable = () => {
 
   // Filtering and sorting logic
   const filteredProducts = useMemo(() => {
-    let result = [...products];
+    let result = [...productList];
 
     // Category filter
     if (selectedCategory !== 'all') {

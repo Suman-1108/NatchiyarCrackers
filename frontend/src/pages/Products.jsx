@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { products } from '../data/products';
 import { categories } from '../data/categories';
 import { useCart } from '../context/CartContext';
+import apiService from '../services/api';
 import {
   Search,
   ArrowUpDown,
@@ -23,7 +24,19 @@ const Products = () => {
   const [sortField, setSortField] = useState('no'); // 'no', 'name', 'price', 'mrp'
   const [sortOrder, setSortOrder] = useState('asc'); // 'asc', 'desc'
   const [currentPage, setCurrentPage] = useState(1);
+  const [productList, setProductList] = useState(products);
   const itemsPerPage = 100; // Display up to 100 products at once; balance goes to pagination
+
+  // Fetch live products dynamically from MongoDB Atlas
+  useEffect(() => {
+    apiService.getProducts().then(res => {
+      if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
+        setProductList(res.data);
+      } else if (Array.isArray(res) && res.length > 0) {
+        setProductList(res);
+      }
+    }).catch(() => {});
+  }, []);
 
   // Synchronize state when URL category query param changes
   useEffect(() => {
@@ -50,7 +63,7 @@ const Products = () => {
 
   // Filter & Sort Logic
   const filteredAndSortedProducts = useMemo(() => {
-    let result = [...products];
+    let result = [...productList];
 
     // Category filter
     if (selectedCategory !== 'all') {
