@@ -9,6 +9,7 @@ import enquiryRoutes from './routes/enquiryRoutes.js';
 import wholesaleRoutes from './routes/wholesaleRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { getCategories } from './controllers/productController.js';
 
@@ -45,6 +46,7 @@ app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/wholesale-enquiries', wholesaleRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Error handling middleware
 app.use(notFound);

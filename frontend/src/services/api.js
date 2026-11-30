@@ -116,6 +116,17 @@ export const apiService = {
       transportMethod: 'Authorised Licensed Explosives Transport / Hub Pickup',
       message: 'Serviceable for safe transport via licensed Sivakasi logistics hub.'
     };
+  },
+
+  // AI Chat Assistant
+  async sendChatMessage(message, history = [], cartInfo = {}) {
+    try {
+      const res = await apiClient.post('/chat', { message, history, cartInfo });
+      return res.data;
+    } catch (err) {
+      console.warn('[Chat Client] Backend chat API not reachable, falling back to local engine:', err.message);
+      return null;
+    }
   }
 };
 

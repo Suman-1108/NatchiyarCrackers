@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { products } from '../data/products';
+import apiService from '../services/api';
 
 const STORE_PHONE = '9994100905';
 const STORE_PHONE_2 = '9442701264';
@@ -68,16 +69,59 @@ export const ChatBot = () => {
 
   // Handle Add to Cart from within Chat
   const handleAddProductToCart = (product) => {
-    addToCart(product, 1);
-    setAddedItemIds(prev => ({ ...prev, [product.id]: true }));
+    const standardized = {
+      ...product,
+      id: product.id || String(product._id),
+      no: product.no || product.code || 1,
+      price: product.price ?? product.displayPrice,
+      mrp: product.mrp,
+      packSize: product.packSize || product.pieceCount || '1 Pack'
+    };
+    addToCart(standardized, 1);
+    const key = standardized.id;
+    setAddedItemIds(prev => ({ ...prev, [key]: true }));
     setTimeout(() => {
-      setAddedItemIds(prev => ({ ...prev, [product.id]: false }));
+      setAddedItemIds(prev => ({ ...prev, [key]: false }));
     }, 2500);
   };
 
   // Intelligent Personal Shopping Assistant Search & Reply Generator
   const generateBotReply = (query) => {
     const q = query.toLowerCase().trim();
+
+    // ---------------------------------------------------------
+    // 0. GREETINGS & INTRO
+    // ---------------------------------------------------------
+    if (
+      /^(hi|hello|hey|vanakkam|namaste|good morning|good evening|good afternoon|namaskaram|who are you|eppadi irukinga)\b/i.test(q) ||
+      q === 'hi' || q === 'hello' || q === 'vanakkam'
+    ) {
+      return {
+        text: 'Vanakkam! 🙏 Welcome to Sri Natchiyar Crackers (ஸ்ரீ நாச்சியார் பட்டாசு கடை), Sivakasi!\n\nI am your AI Personal Fireworks Shopping Assistant. I can help you with:\n• Finding sparklers, flower pots, sky shots, or gift boxes\n• Safe festival packs for kids & families\n• Budget calculations (e.g. "crackers under 1000")\n• Direct wholesale orders (80% flat discount)\n• Transport delivery across Tamil Nadu & India\n\nHow can I help you light up your celebration today?',
+        products: products.filter(p => [1, 20, 27, 95].includes(p.no)).slice(0, 4),
+        actionType: 'link',
+        actionText: 'Browse Full Catalogue →',
+        actionUrl: '/products'
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 0.1 FESTIVALS & OCCASIONS (தீபாவளி, புத்தாண்டு, திருமணம், கோவில் திருவிழா)
+    // ---------------------------------------------------------
+    if (
+      q.includes('diwali') || q.includes('deepavali') || q.includes('marriage') ||
+      q.includes('wedding') || q.includes('kalyanam') || q.includes('new year') ||
+      q.includes('pongal') || q.includes('temple') || q.includes('thiruvizha') ||
+      q.includes('தீபாவளி')
+    ) {
+      return {
+        text: '🎉 Grand Festival & Celebration Recommendations:\n\nFor major occasions like Diwali, Weddings, and Temple festivals, our top recommendations are:\n• 15cm & 30cm Sparklers for all family members\n• Ashoka & Deluxe Flower Pots for grand courtyards\n• 12-Shot & 30-Shot Aerial Multishots for night sky display\n• Red Bijili / Chorsa for celebratory rhythms\n\nHere are popular festival favorites:',
+        products: products.filter(p => [20, 27, 47, 95].includes(p.no)),
+        actionType: 'link',
+        actionText: 'Open 2026 Price List →',
+        actionUrl: '/products'
+      };
+    }
 
     // ---------------------------------------------------------
     // 1. SPARKLERS (மத்தாப்பு)
@@ -437,7 +481,7 @@ export const ChatBot = () => {
     };
   };
 
-  const handleSendMessage = (textToSend) => {
+  const handleSendMessage = async (textToSend) => {
     const messageText = (textToSend || inputValue).trim();
     if (!messageText) return;
 
@@ -449,17 +493,53 @@ export const ChatBot = () => {
       time: 'Just now'
     };
 
-    setMessages(prev => [...prev, userMsg]);
+    const updatedMessages = [...messages, userMsg];
+    setMessages(updatedMessages);
     setInputValue('');
     setIsTyping(true);
 
-    // Realistic typing delay (450ms - 750ms)
+    try {
+      // 1. Prepare history context for multi-turn conversation
+      const conversationHistory = updatedMessages.slice(-6).map(m => ({
+        role: m.sender === 'user' ? 'user' : 'model',
+        content: m.text
+      }));
+
+      // 2. Call Backend AI Endpoint
+      const aiResponse = await apiService.sendChatMessage(
+        messageText,
+        conversationHistory,
+        { totalItemsCount, subtotal, minOrderAmount }
+      );
+
+      if (aiResponse && aiResponse.success && aiResponse.reply) {
+        const botMsg = {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: aiResponse.reply,
+          products: aiResponse.products || [],
+          actionType: aiResponse.actionType,
+          actionText: aiResponse.actionText,
+          actionUrl: aiResponse.actionUrl,
+          actionPhone: aiResponse.actionPhone,
+          aiEngine: aiResponse.aiEngine,
+          time: 'Just now'
+        };
+        setMessages(prev => [...prev, botMsg]);
+        setIsTyping(false);
+        return;
+      }
+    } catch (err) {
+      console.warn('[ChatBot] Remote AI failed, utilizing local NLP engine:', err);
+    }
+
+    // 3. Fallback to Local Semantic NLP Engine
     setTimeout(() => {
       const reply = generateBotReply(messageText);
       const botMsg = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: reply.text,
+        text: reply.text || reply.reply,
         products: reply.products || [],
         actionType: reply.actionType,
         actionText: reply.actionText,
@@ -469,7 +549,7 @@ export const ChatBot = () => {
       };
       setMessages(prev => [...prev, botMsg]);
       setIsTyping(false);
-    }, 550);
+    }, 450);
   };
 
   const handlePromptClick = (prompt) => {
@@ -558,27 +638,31 @@ export const ChatBot = () => {
                   {msg.products && msg.products.length > 0 && (
                     <div className="mt-3 space-y-2 w-full">
                       {msg.products.map((prod) => {
-                        const isAlreadyInCart = cartItems.some(i => i.id === prod.id);
-                        const isJustAdded = addedItemIds[prod.id];
+                        const prodId = prod.id || String(prod._id);
+                        const isAlreadyInCart = cartItems.some(i => i.id === prodId);
+                        const isJustAdded = addedItemIds[prodId];
+                        const displayPrice = prod.price ?? prod.displayPrice ?? 0;
+                        const pack = prod.packSize || prod.pieceCount || '1 Pack';
+                        const badgeNo = prod.no || prod.code || '•';
 
                         return (
                           <div
-                            key={prod.id}
+                            key={prodId}
                             className="p-2 sm:p-2.5 rounded-xl bg-[#FAFDFB] border border-emerald-100/80 hover:border-[#0D5C3A]/40 shadow-2xs transition-all flex items-center justify-between gap-2"
                           >
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1.5">
                                 <span className="text-[9px] font-mono font-bold bg-emerald-50 text-[#0D5C3A] px-1.5 py-0.2 rounded border border-emerald-200">
-                                  #{prod.no}
+                                  #{badgeNo}
                                 </span>
                                 <h4 className="font-serif font-bold text-gray-900 text-[11px] truncate">
                                   {prod.name}
                                 </h4>
                               </div>
                               <div className="flex items-center gap-1.5 mt-0.5 text-[10px] flex-wrap">
-                                <span className="text-gray-500 font-mono text-[9px]">{prod.packSize}</span>
-                                <span className="font-extrabold text-[#0D5C3A] font-sans">₹{prod.price}</span>
-                                <span className="text-gray-400 line-through font-mono text-[9px]">₹{prod.mrp}</span>
+                                <span className="text-gray-500 font-mono text-[9px]">{pack}</span>
+                                <span className="font-extrabold text-[#0D5C3A] font-sans">₹{displayPrice}</span>
+                                {prod.mrp && <span className="text-gray-400 line-through font-mono text-[9px]">₹{prod.mrp}</span>}
                                 <span className="text-[8px] font-bold text-[#2E7D32] bg-emerald-50 px-1 rounded">80% OFF</span>
                               </div>
                             </div>
