@@ -580,8 +580,8 @@ export const ChatBot = () => {
       {/* Normal Professional E-Commerce Chat Window */}
       {isOpen && (
         <div className="mb-3 w-[calc(100vw-32px)] sm:w-[390px] h-[480px] sm:h-[540px] max-h-[calc(100dvh-150px)] sm:max-h-[82vh] rounded-2xl bg-white border border-gray-200 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
-          {/* Header: Solid Brand Green */}
-          <div className="bg-gradient-to-r from-[#062D1B] via-[#0D5C3A] to-[#062D1B] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-[#052013]">
+          {/* Header: Solid Festive Coral Red (No Gradients) */}
+          <div className="bg-[#EA2D52] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-[#D81F44]">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shadow-xs">
@@ -591,7 +591,7 @@ export const ChatBot = () => {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#22C55E] border-2 border-[#0D5C3A] rounded-full"></span>
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#22C55E] border-2 border-[#EA2D52] rounded-full"></span>
               </div>
 
               <div>
@@ -603,7 +603,7 @@ export const ChatBot = () => {
                     AI
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-200 font-medium mt-0.5 leading-none">
+                <p className="text-[11px] text-rose-100 font-medium mt-0.5 leading-none">
                   Online • Sivakasi Factory Direct Support
                 </p>
               </div>
@@ -641,7 +641,7 @@ export const ChatBot = () => {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-2xs ${
                     msg.sender === 'user'
-                      ? 'bg-[#0D5C3A] text-white rounded-br-xs'
+                      ? 'bg-[#EA2D52] text-white rounded-br-xs'
                       : 'bg-white border border-gray-200 text-gray-800 rounded-bl-xs'
                   }`}
                 >
@@ -791,12 +791,12 @@ export const ChatBot = () => {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask about crackers, prices, delivery..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#0D5C3A] focus:ring-1 focus:ring-[#0D5C3A]"
+              className="flex-1 px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#EA2D52] focus:ring-1 focus:ring-[#EA2D52]"
             />
             <button
               type="submit"
               disabled={!inputValue.trim()}
-              className="p-2 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white disabled:opacity-40 disabled:hover:bg-[#0D5C3A] transition-colors shadow-2xs cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-[#EA2D52] hover:bg-[#D81F44] text-white disabled:opacity-40 disabled:hover:bg-[#EA2D52] transition-colors shadow-2xs cursor-pointer shrink-0"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />
@@ -805,30 +805,43 @@ export const ChatBot = () => {
         </div>
       )}
 
-      {/* Normal Clean Floating Launcher Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle Sri Natchiyar Fireworks Assistant Chat"
-        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#0D5C3A] hover:bg-[#073822] text-white border-2 border-white shadow-[0_6px_25px_rgba(13,92,58,0.4)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
-      >
-        {/* Unread indicator */}
-        {hasUnread && !isOpen && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
-            <span className="w-1.5 h-1.5 bg-[#062D1B] rounded-full"></span>
-          </span>
+      {/* Floating Action Buttons Group (Matches User Reference Image) */}
+      <div className="flex flex-col items-center gap-2.5">
+        {/* Quick Phone Hotline Button */}
+        {!isOpen && (
+          <a
+            href={`tel:${STORE_PHONE}`}
+            aria-label="Call Sri Natchiyar Sivakasi Hotline: 9994100905"
+            title="Call Sivakasi Desk: 99941 00905"
+            className="flex items-center justify-center w-12 h-12 rounded-full bg-[#EA2D52] hover:bg-[#D81F44] text-white shadow-[0_4px_18px_rgba(234,45,82,0.35)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
+          >
+            <Phone className="w-5 h-5 text-white stroke-[2.2]" />
+            <span className="sr-only">Call Sivakasi Desk</span>
+          </a>
         )}
 
-        {isOpen ? (
-          <X className="w-6 h-6 text-white transition-transform duration-200 group-hover:rotate-90" />
-        ) : (
-          <div className="relative flex items-center justify-center">
+        {/* Clean Solid Floating Chat Launcher Button (No Gradient, Clean Speech Bubble Icon) */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Sri Natchiyar Fireworks Assistant Chat"
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#EA2D52] hover:bg-[#D81F44] text-white shadow-[0_6px_25px_rgba(234,45,82,0.4)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
+        >
+          {/* Unread indicator */}
+          {hasUnread && !isOpen && (
+            <span className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
+              <span className="w-1.5 h-1.5 bg-[#EA2D52] rounded-full"></span>
+            </span>
+          )}
+
+          {isOpen ? (
+            <X className="w-6 h-6 text-white transition-transform duration-200 group-hover:rotate-90" />
+          ) : (
             <MessageSquare className="w-6 h-6 text-white stroke-[2.2]" />
-            <Sparkles className="w-3.5 h-3.5 text-yellow-300 absolute -top-1.5 -right-1.5" />
-          </div>
-        )}
+          )}
 
-        <span className="sr-only">Toggle Fireworks Assistant Chat</span>
-      </button>
+          <span className="sr-only">Toggle Fireworks Assistant Chat</span>
+        </button>
+      </div>
     </div>
   );
 };
