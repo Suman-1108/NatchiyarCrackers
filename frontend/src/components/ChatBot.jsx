@@ -12,7 +12,11 @@ import {
   ChevronRight,
   ShieldCheck,
   Check,
-  Plus
+  Plus,
+  Flame,
+  Gift,
+  Smile,
+  Tag
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { products } from '../data/products';
@@ -23,24 +27,48 @@ const STORE_PHONE_2 = '9442701264';
 const STORE_PHONE_3 = '9363779531';
 const WHATSAPP_NUMBER = '919994100905';
 
-// Pre-defined quick prompt chips
-const QUICK_PROMPTS = [
-  { id: 'sparklers', label: '✨ Sparklers (மத்தாப்பு)' },
-  { id: 'flower_pots', label: '🌋 Flower Pots (பூந்தொட்டி)' },
-  { id: 'chakkars', label: '🌀 Ground Chakkars (சக்கரம்)' },
-  { id: 'aerial_shots', label: '🎆 Aerial Sky Shots' },
-  { id: 'gift_boxes', label: '🎁 Maharaja Gift Boxes' },
-  { id: 'min_order', label: '📦 Min Order & Delivery' },
-  { id: 'discount', label: '💰 80% Discount Details' },
-  { id: 'cart', label: '🛒 My Cart Status' },
-  { id: 'call', label: '📞 Call Sivakasi Hotline' }
+// 2x2 Hero Action Cards (Matching user's reference image layout)
+const HERO_PROMPTS = [
+  {
+    id: 'sparklers',
+    label: 'Find ideal sparklers',
+    query: 'Show me sparklers varieties',
+    icon: Sparkles
+  },
+  {
+    id: 'flower_pots',
+    label: 'Flower pots & fountains',
+    query: 'Show me flower pots and fountains',
+    icon: Flame
+  },
+  {
+    id: 'aerial_shots',
+    label: 'Aerial night sky shots',
+    query: 'Show me aerial sky shots',
+    icon: Sparkles
+  },
+  {
+    id: 'gift_boxes',
+    label: 'Maharaja gift boxes',
+    query: 'Tell me about Maharaja Gift Boxes',
+    icon: Gift
+  }
+];
+
+// Quick suggestion chips
+const QUICK_CHIPS = [
+  { id: 'kids', label: '👶 Safe for Kids', query: 'What crackers are safe for kids?' },
+  { id: 'budget', label: '🏷️ Under ₹1000 Deals', query: 'Show crackers under 1000 rs' },
+  { id: 'sound', label: '💥 Loud Sound Crackers', query: 'Show me loud sound crackers and bombs' },
+  { id: 'delivery', label: '🚚 Delivery & Min Order', query: 'Minimum order and delivery locations' },
+  { id: 'call', label: '📞 Call Sivakasi Desk', query: 'Contact phone numbers' }
 ];
 
 const INITIAL_MESSAGES = [
   {
     id: 1,
     sender: 'bot',
-    text: 'Vanakkam! 🙏 Welcome to Sri Natchiyar Crackers (ஸ்ரீ நாச்சியார் பட்டாசு கடை), Sivakasi!\n\nI am your Personal Fireworks Shopping Assistant. Tell me what you are looking for (e.g. "I need some sparklers", "flower pots", "aerial shots", or "gift box under 1000") and I will find the best factory-direct deals for you!',
+    text: 'Vanakkam! 🙏 Welcome to Sri Natchiyar Crackers (ஸ்ரீ நாச்சியார் பட்டாசு கடை), Sivakasi! How can I assist you with your festival celebration or wholesale booking today?',
     time: 'Just now'
   }
 ];
@@ -566,55 +594,54 @@ export const ChatBot = () => {
         totalItemsCount > 0 ? 'bottom-20 sm:bottom-22' : 'bottom-4 sm:bottom-6'
       } right-3 sm:right-6 z-[60] flex flex-col items-end font-sans transition-all duration-300`}
     >
-      {/* Interactive Personal Assistant Chat Window */}
+      {/* Interactive Glassmorphic AI Chat Window (Matching Reference Glass Design in Site Colors) */}
       {isOpen && (
-        <div className="mb-2 sm:mb-3 w-[calc(100vw-24px)] sm:w-[390px] h-[460px] sm:h-[540px] max-h-[calc(100dvh-170px)] sm:max-h-[80vh] rounded-2xl sm:rounded-3xl bg-white border border-[#0D5C3A]/20 shadow-[0_15px_60px_rgba(0,0,0,0.25)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-[#052315] via-[#0D5C3A] to-[#12422C] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-amber-400/40">
+        <div className="relative mb-2 sm:mb-3 w-[calc(100vw-24px)] sm:w-[410px] h-[520px] sm:h-[600px] max-h-[calc(100dvh-150px)] sm:max-h-[82vh] rounded-[32px] sm:rounded-[36px] bg-white/80 backdrop-blur-2xl border border-white/85 shadow-[0_25px_80px_rgba(13,92,58,0.18),0_10px_30px_rgba(0,0,0,0.06)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+          {/* Ambient Frosted Glow Orbs (Subtle Emerald & Golden Sheen) */}
+          <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-br from-emerald-300/30 to-teal-200/10 blur-3xl pointer-events-none" />
+          <div className="absolute top-1/3 -left-16 w-56 h-56 rounded-full bg-gradient-to-tr from-amber-300/25 to-yellow-200/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 right-1/4 w-52 h-52 rounded-full bg-gradient-to-t from-emerald-400/20 to-emerald-200/5 blur-3xl pointer-events-none" />
+
+          {/* Top Brand Header Matching Reference Layout */}
+          <div className="p-4 sm:p-5 pb-3 flex items-center justify-between shrink-0 border-b border-white/70 relative z-10">
             <div className="flex items-center gap-2.5">
-              <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 p-0.5 shadow-md flex items-center justify-center">
-                  <div className="w-full h-full rounded-[14px] bg-[#062D1B] flex items-center justify-center overflow-hidden p-1">
-                    <img
-                      src="/assets/natchiyar_square_logo.png"
-                      alt="Sri Natchiyar"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#25D366] border-2 border-[#062D1B] rounded-full flex items-center justify-center">
-                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
-                </span>
+              <div className="w-8 h-8 rounded-full bg-white/95 p-1 shadow-xs border border-emerald-100 flex items-center justify-center shrink-0">
+                <img
+                  src="/assets/natchiyar_square_logo.png"
+                  alt="Sri Natchiyar"
+                  className="w-full h-full object-contain"
+                />
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5">
-                  <h3 className="font-serif font-black text-sm text-white tracking-wide leading-none">
-                    Sri Natchiyar AI
-                  </h3>
-                  <span className="text-[9px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-yellow-400 text-[#062D1B] px-1.5 py-0.2 rounded font-mono shadow-2xs">
-                    2026 ADVISOR
-                  </span>
-                </div>
-                <p className="text-[10px] text-amber-200/90 font-medium mt-0.5 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]"></span>
-                  <span>Personal Fireworks Shopping Desk • Live</span>
+                <h3 className="font-sans font-black text-xs sm:text-sm text-gray-900 tracking-tight leading-none uppercase">
+                  SRI NATCHIYAR
+                </h3>
+                <p className="text-[11px] text-gray-500 font-normal mt-0.5 leading-none">
+                  Your AI fireworks assistant.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50/90 backdrop-blur-sm border border-emerald-200/70 text-[#0D5C3A] text-[10px] font-bold flex items-center gap-1 shadow-2xs">
+                <Sparkles className="w-3 h-3 text-[#0D5C3A]" />
+                <span>2026 AI</span>
+              </span>
+
               <button
+                type="button"
                 onClick={handleResetChat}
-                className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-full bg-white/70 hover:bg-white text-gray-500 hover:text-gray-900 flex items-center justify-center transition-all shadow-2xs cursor-pointer"
                 title="Restart conversation"
                 aria-label="Restart conversation"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-full bg-white/70 hover:bg-white text-gray-500 hover:text-gray-900 flex items-center justify-center transition-all shadow-2xs cursor-pointer"
                 title="Close chat"
                 aria-label="Close chat"
               >
@@ -623,131 +650,191 @@ export const ChatBot = () => {
             </div>
           </div>
 
-          {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FAF8F5] text-xs">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
-              >
-                {msg.sender === 'bot' && (
-                  <div className="flex items-center gap-1.5 mb-1 px-1 text-[10px] font-bold text-[#0D5C3A]">
-                    <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-400 flex items-center justify-center text-[8px] text-[#062D1B] font-black shadow-2xs">
-                      ✨
-                    </span>
-                    <span className="font-serif">Sri Natchiyar AI</span>
-                  </div>
-                )}
+          {/* Messages & Hero Area */}
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 relative z-10 no-scrollbar">
+            {/* When only initial message exists: Show Hero Section matching user reference */}
+            {messages.length <= 1 && (
+              <div className="pt-2 pb-1 animate-in fade-in duration-300">
+                <span className="text-[9px] font-extrabold tracking-[0.2em] uppercase text-emerald-800/70 block mb-2 font-mono">
+                  SIVAKASI FACTORY DIRECT • 80% OFF
+                </span>
+                <h2 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-gray-900 leading-[1.18]">
+                  How can I help you <br />
+                  <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#0D5C3A] via-[#059669] to-[#D97706]">
+                    celebrate today?
+                  </span>
+                </h2>
+
+                {/* 2x2 Grid Action Pills Matching Reference */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-4">
+                  {HERO_PROMPTS.map((prompt) => {
+                    const IconComp = prompt.icon;
+                    return (
+                      <button
+                        key={prompt.id}
+                        type="button"
+                        onClick={() => handleSendMessage(prompt.query)}
+                        className="p-3 rounded-2xl bg-white/75 hover:bg-white/95 backdrop-blur-md border border-white/90 hover:border-emerald-300 text-gray-800 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center gap-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-95 text-left cursor-pointer group"
+                      >
+                        <div className="w-7 h-7 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#0D5C3A] group-hover:bg-[#0D5C3A] group-hover:text-white transition-colors shrink-0">
+                          <IconComp className="w-3.5 h-3.5 stroke-[2.2]" />
+                        </div>
+                        <span className="text-[11px] sm:text-xs font-bold leading-tight line-clamp-2">
+                          {prompt.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Additional Quick Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 select-none">
+                  {QUICK_CHIPS.map((chip) => (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      onClick={() => handleSendMessage(chip.query)}
+                      className="whitespace-nowrap px-3 py-1.5 rounded-full bg-white/70 hover:bg-white border border-white/90 hover:border-emerald-300 text-gray-700 text-[10px] font-bold transition-all shrink-0 shadow-2xs hover:scale-102"
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Conversation Thread Messages */}
+            {messages.length > 1 &&
+              messages.map((msg) => (
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-2xs ${
-                    msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-[#0D5C3A] via-[#0B5033] to-[#15803D] text-white rounded-br-xs shadow-emerald-950/10'
-                      : 'bg-white border border-[#EAE3D6] text-gray-800 rounded-bl-xs'
-                  }`}
+                  key={msg.id}
+                  className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
-                  <p className="whitespace-pre-line text-[12px]">{msg.text}</p>
-
-                  {/* Interactive Mini Product Cards Recommended by AI */}
-                  {msg.products && msg.products.length > 0 && (
-                    <div className="mt-3 space-y-2 w-full">
-                      {msg.products.map((prod) => {
-                        const prodId = prod.id || String(prod._id);
-                        const isAlreadyInCart = cartItems.some(i => i.id === prodId);
-                        const isJustAdded = addedItemIds[prodId];
-                        const displayPrice = prod.price ?? prod.displayPrice ?? 0;
-                        const pack = prod.packSize || prod.pieceCount || '1 Pack';
-                        const badgeNo = prod.no || prod.code || '•';
-
-                        return (
-                          <div
-                            key={prodId}
-                            className="p-2 sm:p-2.5 rounded-xl bg-[#FAFDFB] border border-emerald-100/80 hover:border-[#0D5C3A]/40 shadow-2xs transition-all flex items-center justify-between gap-2"
-                          >
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-[9px] font-mono font-bold bg-emerald-50 text-[#0D5C3A] px-1.5 py-0.2 rounded border border-emerald-200">
-                                  #{badgeNo}
-                                </span>
-                                <h4 className="font-serif font-bold text-gray-900 text-[11px] truncate">
-                                  {prod.name}
-                                </h4>
-                              </div>
-                              <div className="flex items-center gap-1.5 mt-0.5 text-[10px] flex-wrap">
-                                <span className="text-gray-500 font-mono text-[9px]">{pack}</span>
-                                <span className="font-extrabold text-[#0D5C3A] font-sans">₹{displayPrice}</span>
-                                {prod.mrp && <span className="text-gray-400 line-through font-mono text-[9px]">₹{prod.mrp}</span>}
-                                <span className="text-[8px] font-bold text-[#2E7D32] bg-emerald-50 px-1 rounded">80% OFF</span>
-                              </div>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => handleAddProductToCart(prod)}
-                              className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all shrink-0 flex items-center gap-1 shadow-2xs active:scale-95 ${
-                                isJustAdded || isAlreadyInCart
-                                  ? 'bg-[#2E7D32] text-white hover:bg-[#1B5E20]'
-                                  : 'bg-[#0D5C3A] hover:bg-[#073822] text-white'
-                              }`}
-                            >
-                              {isJustAdded ? (
-                                <>
-                                  <Check className="w-3 h-3 stroke-[2.5]" />
-                                  <span>Added!</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Plus className="w-3 h-3 stroke-[2.5]" />
-                                  <span>{isAlreadyInCart ? '+1 More' : 'Add'}</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        );
-                      })}
+                  {msg.sender === 'bot' && (
+                    <div className="flex items-center gap-1.5 mb-1 px-1 text-[10px] font-bold text-[#0D5C3A]">
+                      <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-emerald-500 to-[#0D5C3A] flex items-center justify-center text-[8px] text-white font-black shadow-2xs">
+                        ✨
+                      </span>
+                      <span className="font-sans font-semibold">Sri Natchiyar AI</span>
                     </div>
                   )}
 
-                  {/* Contextual Action Link / Call Button */}
-                  {msg.actionType === 'link' && msg.actionUrl && (
-                    <Link
-                      to={msg.actionUrl}
-                      onClick={() => setIsOpen(false)}
-                      className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white font-bold text-[11px] shadow-xs transition-colors"
-                    >
-                      <span>{msg.actionText}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  )}
+                  <div
+                    className={`max-w-[88%] rounded-3xl px-4 py-3 leading-relaxed shadow-xs text-xs sm:text-[13px] ${
+                      msg.sender === 'user'
+                        ? 'bg-gradient-to-r from-[#0D5C3A] to-[#15803D] text-white rounded-br-sm'
+                        : 'bg-white/85 backdrop-blur-md border border-white/90 text-gray-800 rounded-bl-sm'
+                    }`}
+                  >
+                    <p className="whitespace-pre-line">{msg.text}</p>
 
-                  {msg.actionType === 'call' && (
-                    <a
-                      href={`tel:${msg.actionPhone || STORE_PHONE}`}
-                      className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white font-bold text-[11px] shadow-xs transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>Call Sivakasi: {msg.actionPhone || STORE_PHONE}</span>
-                    </a>
-                  )}
+                    {/* Interactive Mini Product Cards */}
+                    {msg.products && msg.products.length > 0 && (
+                      <div className="mt-3 space-y-2 w-full">
+                        {msg.products.map((prod) => {
+                          const prodId = prod.id || String(prod._id);
+                          const isAlreadyInCart = cartItems.some(i => i.id === prodId);
+                          const isJustAdded = addedItemIds[prodId];
+                          const displayPrice = prod.price ?? prod.displayPrice ?? 0;
+                          const pack = prod.packSize || prod.pieceCount || '1 Pack';
+                          const badgeNo = prod.no || prod.code || '•';
 
-                  {msg.actionType === 'whatsapp' && (
-                    <a
-                      href={msg.actionUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-[11px] shadow-xs transition-colors"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>Chat on WhatsApp Desk</span>
-                    </a>
-                  )}
+                          return (
+                            <div
+                              key={prodId}
+                              className="p-2 sm:p-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-emerald-100 hover:border-[#0D5C3A]/50 shadow-2xs transition-all flex items-center justify-between gap-2"
+                            >
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-[9px] font-mono font-bold bg-emerald-50 text-[#0D5C3A] px-1.5 py-0.2 rounded border border-emerald-200">
+                                    #{badgeNo}
+                                  </span>
+                                  <h4 className="font-serif font-bold text-gray-900 text-[11px] truncate">
+                                    {prod.name}
+                                  </h4>
+                                </div>
+                                <div className="flex items-center gap-1.5 mt-0.5 text-[10px] flex-wrap">
+                                  <span className="text-gray-500 font-mono text-[9px]">{pack}</span>
+                                  <span className="font-black text-[#0D5C3A] font-sans">₹{displayPrice}</span>
+                                  {prod.mrp && (
+                                    <span className="text-gray-400 line-through font-mono text-[9px]">
+                                      ₹{prod.mrp}
+                                    </span>
+                                  )}
+                                  <span className="text-[8px] font-bold text-[#2E7D32] bg-emerald-50 px-1 rounded">
+                                    80% OFF
+                                  </span>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => handleAddProductToCart(prod)}
+                                className={`px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition-all shrink-0 flex items-center gap-1 shadow-2xs active:scale-95 ${
+                                  isJustAdded || isAlreadyInCart
+                                    ? 'bg-[#2E7D32] text-white hover:bg-[#1B5E20]'
+                                    : 'bg-[#0D5C3A] hover:bg-[#073822] text-white'
+                                }`}
+                              >
+                                {isJustAdded ? (
+                                  <>
+                                    <Check className="w-3 h-3 stroke-[2.5]" />
+                                    <span>Added!</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Plus className="w-3 h-3 stroke-[2.5]" />
+                                    <span>{isAlreadyInCart ? '+1 More' : 'Add'}</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Action Links */}
+                    {msg.actionType === 'link' && msg.actionUrl && (
+                      <Link
+                        to={msg.actionUrl}
+                        onClick={() => setIsOpen(false)}
+                        className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white font-bold text-[11px] shadow-xs transition-colors"
+                      >
+                        <span>{msg.actionText}</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+
+                    {msg.actionType === 'call' && (
+                      <a
+                        href={`tel:${msg.actionPhone || STORE_PHONE}`}
+                        className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white font-bold text-[11px] shadow-xs transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Call Sivakasi: {msg.actionPhone || STORE_PHONE}</span>
+                      </a>
+                    )}
+
+                    {msg.actionType === 'whatsapp' && (
+                      <a
+                        href={msg.actionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-[11px] shadow-xs transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Chat on WhatsApp Desk</span>
+                      </a>
+                    )}
+                  </div>
+                  <span className="text-[9px] text-gray-400 mt-0.5 px-1">{msg.time}</span>
                 </div>
-                <span className="text-[9px] text-gray-400 mt-0.5 px-1">{msg.time}</span>
-              </div>
-            ))}
+              ))}
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-1.5 bg-white border border-[#EAE3D6] text-gray-500 rounded-2xl px-3.5 py-2.5 w-fit shadow-2xs">
+              <div className="flex items-center gap-1.5 bg-white/80 backdrop-blur-sm border border-emerald-100 text-gray-500 rounded-2xl px-3.5 py-2.5 w-fit shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce"></span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce [animation-delay:0.2s]"></span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce [animation-delay:0.4s]"></span>
@@ -758,119 +845,111 @@ export const ChatBot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Prompts Chips Carousel */}
-          <div className="p-2 bg-[#F4F1EA] border-t border-[#EAE3D6] overflow-x-auto no-scrollbar flex items-center gap-1.5 shrink-0 select-none">
-            {QUICK_PROMPTS.map((prompt) => (
-              <button
-                key={prompt.id}
-                onClick={() => handlePromptClick(prompt)}
-                className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-emerald-50 border border-gray-200 hover:border-emerald-400 text-gray-700 hover:text-[#0D5C3A] text-[10px] font-bold transition-all shrink-0 shadow-2xs active:scale-95"
-              >
-                {prompt.label}
-              </button>
-            ))}
-          </div>
+          {/* Quick Follow-up Pills (When in conversation) */}
+          {messages.length > 1 && (
+            <div className="px-4 py-2 bg-white/50 backdrop-blur-md border-t border-white/60 overflow-x-auto no-scrollbar flex items-center gap-1.5 shrink-0 select-none relative z-10">
+              {QUICK_CHIPS.map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => handleSendMessage(chip.query)}
+                  className="whitespace-nowrap px-2.5 py-1 rounded-full bg-white/80 hover:bg-emerald-50 border border-white/90 hover:border-emerald-300 text-gray-700 hover:text-[#0D5C3A] text-[10px] font-bold transition-all shrink-0 shadow-2xs active:scale-95"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          )}
 
-          {/* Input Form */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSendMessage();
-            }}
-            className="p-2.5 bg-white border-t border-gray-100 flex items-center gap-2 shrink-0"
-          >
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder="e.g. I need sparklers, flower pots, under 1000..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-emerald-200/90 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all"
-            />
-            <button
-              type="submit"
-              disabled={!inputValue.trim()}
-              className="p-2.5 rounded-xl bg-gradient-to-r from-[#0D5C3A] via-[#0E6C44] to-[#D97706] hover:from-[#073822] hover:to-[#B45309] text-white disabled:opacity-40 disabled:hover:from-[#0D5C3A] disabled:hover:to-[#D97706] transition-all shadow-xs cursor-pointer shrink-0"
-              aria-label="Send message"
+          {/* Floating Pill Input Bar (Matching Reference Layout) */}
+          <div className="p-3 sm:p-4 pt-1 pb-3 sm:pb-4 relative z-10">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSendMessage();
+              }}
+              className="p-1.5 sm:p-2 rounded-full bg-white/90 backdrop-blur-xl border border-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:border-emerald-300/80 transition-all flex items-center gap-1.5 sm:gap-2"
             >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
+              <button
+                type="button"
+                onClick={() => handleSendMessage('Show me all fireworks categories')}
+                className="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100/80 text-[#0D5C3A] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                title="Quick Fireworks Categories"
+                aria-label="Add or view categories"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Ask Sri Natchiyar anything..."
+                className="flex-1 bg-transparent px-1.5 text-xs sm:text-[13px] text-gray-800 placeholder:text-gray-400 focus:outline-none"
+              />
+
+              <button
+                type="submit"
+                disabled={!inputValue.trim()}
+                className="w-9 h-9 rounded-full bg-gradient-to-r from-[#0D5C3A] via-[#10B981] to-[#0D5C3A] hover:from-[#062D1B] hover:to-[#0D5C3A] text-white flex items-center justify-center shadow-md disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-95 shrink-0 cursor-pointer"
+                aria-label="Send message"
+              >
+                <Send className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
       )}
 
       {/* Floating Chat Trigger with AI Teaser Pill */}
-      <div className="flex items-center gap-2 sm:gap-2.5">
-        {/* Floating AI Deals Callout Pill (Hidden when chat is open, visible on tablet/desktop) */}
+      <div className="flex items-center gap-2 sm:gap-2.5 relative z-10">
+        {/* Floating AI Deals Callout Pill (Frosted Glass Style) */}
         {!isOpen && (
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="group hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#062D1B]/95 via-[#0D5C3A]/95 to-[#15803D]/95 hover:from-[#062D1B] hover:to-[#D97706] text-white border border-amber-400/80 shadow-[0_6px_25px_rgba(217,119,6,0.25)] hover:shadow-[0_8px_30px_rgba(217,119,6,0.45)] transition-all duration-300 hover:scale-105 cursor-pointer"
+            className="group hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-xl border border-white/90 shadow-[0_8px_30px_rgba(13,92,58,0.15)] hover:shadow-[0_12px_40px_rgba(13,92,58,0.25)] text-gray-900 transition-all duration-300 hover:scale-105 cursor-pointer"
           >
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
             <div className="flex flex-col text-left leading-tight">
-              <span className="text-[11px] font-black text-white flex items-center gap-1 tracking-tight">
+              <span className="text-[11px] font-black text-gray-900 flex items-center gap-1 tracking-tight">
                 <span>Sri Natchiyar AI</span>
-                <span className="text-yellow-300 animate-pulse">✨</span>
+                <span className="text-emerald-600">✨</span>
               </span>
-              <span className="text-[9px] text-amber-200 font-semibold">
+              <span className="text-[9px] text-gray-500 font-medium">
                 Ask Deals &amp; Advice
               </span>
             </div>
-            <span className="ml-1 text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-[#062D1B] shadow-2xs font-mono">
+            <span className="ml-1 text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0D5C3A] font-mono shadow-2xs">
               80% OFF
             </span>
           </button>
         )}
 
-        {/* Floating Chat Trigger Button */}
+        {/* Floating Glassmorphic Launcher Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Open Sri Natchiyar Fireworks Assistant Chatbot"
-          className="group relative flex items-center justify-center w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-tr from-[#052013] via-[#0D5C3A] to-[#D97706] hover:from-[#052013] hover:via-[#09472B] hover:to-[#B45309] text-white ring-2 ring-amber-400/80 border-2 border-white/90 shadow-[0_8px_30px_rgba(217,119,6,0.45),0_0_20px_rgba(13,92,58,0.4)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+          className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/85 hover:bg-white backdrop-blur-2xl border border-white/90 ring-2 ring-emerald-500/20 shadow-[0_12px_40px_rgba(13,92,58,0.22)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
         >
-          {/* Ambient festive golden pulse halo */}
-          <span className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-emerald-500/30 via-amber-400/40 to-yellow-400/30 animate-pulse pointer-events-none"></span>
+          {/* Ambient gentle emerald/gold aura */}
+          <span className="absolute -inset-1 rounded-full bg-gradient-to-tr from-emerald-400/25 to-amber-300/25 blur-sm pointer-events-none"></span>
 
           {/* Unread indicator */}
           {hasUnread && !isOpen && (
-            <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-amber-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
-              <span className="w-1.5 h-1.5 bg-[#062D1B] rounded-full animate-ping"></span>
+            <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
+              <span className="w-1.5 h-1.5 bg-white rounded-full animate-ping"></span>
             </span>
           )}
 
           {isOpen ? (
-            <X className="w-6 h-6 text-white transition-transform duration-200 group-hover:rotate-90 stroke-[2.5]" />
+            <X className="w-6 h-6 text-gray-800 transition-transform duration-200 group-hover:rotate-90 stroke-[2.2]" />
           ) : (
-            <div className="relative flex items-center justify-center">
-              {/* Bespoke Festive AI Fireworks Mascot Icon */}
-              <svg className="w-7 h-7 sm:w-7.5 sm:h-7.5 text-amber-300 drop-shadow-[0_2px_6px_rgba(245,158,11,0.6)] transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none">
-                {/* Festive 8-point Diwali Starburst with Gold Gradient */}
-                <path
-                  d="M12 1.5L13.8 7.5L19.5 6L16.5 11.5L22 13L16.5 14.5L19.5 20L13.8 18.5L12 24.5L10.2 18.5L4.5 20L7.5 14.5L2 13L7.5 11.5L4.5 6L10.2 7.5L12 1.5Z"
-                  fill="url(#festiveGold)"
-                  stroke="#FFFFFF"
-                  strokeWidth="0.75"
-                />
-                {/* AI Center Core & Smiling Eyes */}
-                <circle cx="12" cy="13" r="3.2" fill="#062D1B" />
-                <circle cx="10.8" cy="12.3" r="0.7" fill="#FDE047" />
-                <circle cx="13.2" cy="12.3" r="0.7" fill="#FDE047" />
-                <path d="M10.8 14C11.1 14.5 11.5 14.8 12 14.8C12.5 14.8 12.9 14.5 13.2 14" stroke="#FDE047" strokeWidth="0.8" strokeLinecap="round" />
-                <defs>
-                  <linearGradient id="festiveGold" x1="2" y1="1.5" x2="22" y2="24.5" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#FDE047" />
-                    <stop offset="0.45" stopColor="#F59E0B" />
-                    <stop offset="1" stopColor="#D97706" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              {/* Twinkling mini-sparkle top accent */}
-              <Sparkles className="w-3.5 h-3.5 text-yellow-200 absolute -top-2 -right-2 animate-bounce [animation-duration:1.8s]" />
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-tr from-[#062D1B] via-[#0D5C3A] to-[#10B981] text-white shadow-md group-hover:scale-105 transition-transform">
+              <Sparkles className="w-5 h-5 text-amber-300 animate-pulse" />
             </div>
           )}
 
