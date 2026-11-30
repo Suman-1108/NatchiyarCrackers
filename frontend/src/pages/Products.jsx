@@ -23,7 +23,7 @@ const Products = () => {
   const [sortField, setSortField] = useState('no'); // 'no', 'name', 'price', 'mrp'
   const [sortOrder, setSortOrder] = useState('asc'); // 'asc', 'desc'
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 15;
+  const itemsPerPage = 100; // Display up to 100 products at once; balance goes to pagination
 
   // Synchronize state when URL category query param changes
   useEffect(() => {
@@ -537,44 +537,54 @@ const Products = () => {
           {/* Table Footer with Summary & Pagination Controls */}
           <div className="bg-emerald-50/60 border-t border-emerald-100 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-600 select-none">
             <p>
-              Showing <strong className="text-gray-900">{totalItems > 0 ? startIndex + 1 : 0}</strong> to{' '}
-              <strong className="text-gray-900">{Math.min(startIndex + itemsPerPage, totalItems)}</strong> of{' '}
-              <strong className="text-gray-900">{totalItems}</strong> products
+              {totalPages > 1 ? (
+                <>
+                  Showing <strong className="text-gray-900">{totalItems > 0 ? startIndex + 1 : 0}</strong> to{' '}
+                  <strong className="text-gray-900">{Math.min(startIndex + itemsPerPage, totalItems)}</strong> of{' '}
+                  <strong className="text-gray-900">{totalItems}</strong> products
+                </>
+              ) : (
+                <>
+                  Showing all <strong className="text-gray-900">{totalItems}</strong> products in catalogue
+                </>
+              )}
             </p>
 
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                disabled={currentPage === 1}
-                className="px-2.5 py-1 rounded border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium"
-              >
-                Previous
-              </button>
+            {totalPages > 1 && (
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                  disabled={currentPage === 1}
+                  className="px-2.5 py-1 rounded border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium"
+                >
+                  Previous
+                </button>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1)
-                .slice(Math.max(0, currentPage - 3), Math.min(totalPages, currentPage + 2))
-                .map(num => (
-                  <button
-                    key={num}
-                    onClick={() => setCurrentPage(num)}
-                    className={`w-7 h-7 rounded text-xs font-bold transition-colors ${
-                      currentPage === num
-                        ? 'bg-[#0D5C3A] text-white shadow-2xs'
-                        : 'border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50'
-                    }`}
-                  >
-                    {num}
-                  </button>
-                ))}
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .slice(Math.max(0, currentPage - 3), Math.min(totalPages, currentPage + 2))
+                  .map(num => (
+                    <button
+                      key={num}
+                      onClick={() => setCurrentPage(num)}
+                      className={`w-7 h-7 rounded text-xs font-bold transition-colors ${
+                        currentPage === num
+                          ? 'bg-[#0D5C3A] text-white shadow-2xs'
+                          : 'border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50'
+                      }`}
+                    >
+                      {num}
+                    </button>
+                  ))}
 
-              <button
-                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                disabled={currentPage === totalPages}
-                className="px-2.5 py-1 rounded border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium"
-              >
-                Next
-              </button>
-            </div>
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                  disabled={currentPage === totalPages}
+                  className="px-2.5 py-1 rounded border border-emerald-200 bg-white text-gray-700 hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
