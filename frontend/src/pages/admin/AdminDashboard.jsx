@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import adminApi from '../../services/adminApi';
+import { products as initialProducts } from '../../data/products';
+import { categories as initialCategories } from '../../data/categories';
 import {
   LayoutDashboard,
   Package,
@@ -44,8 +46,8 @@ const AdminDashboard = () => {
   // Data states
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState(null);
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState(initialProducts);
+  const [categories, setCategories] = useState(initialCategories);
   const [orders, setOrders] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
   const [wholesaleLeads, setWholesaleLeads] = useState([]);
@@ -698,11 +700,12 @@ const AdminDashboard = () => {
                         </td>
                       </tr>
                     ) : (
-                      filteredProducts.map((p) => {
+                      filteredProducts.map((p, idx) => {
                         const inStock = p.availability === 'In Stock';
+                        const displayNo = p.no !== undefined && p.no !== null ? p.no : idx + 1;
                         return (
-                          <tr key={p.id || p._id} className="hover:bg-emerald-50/30 transition-colors">
-                            <td className="py-3 px-4 font-mono font-bold text-gray-500">{p.no}</td>
+                          <tr key={p.id || p._id || idx} className="hover:bg-emerald-50/30 transition-colors">
+                            <td className="py-3 px-4 font-mono font-bold text-gray-500">{displayNo}</td>
                             <td className="py-3 px-4 font-serif font-bold text-gray-900 text-sm">
                               {p.name}
                               {p.featured && (

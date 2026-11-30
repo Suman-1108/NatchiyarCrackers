@@ -3,79 +3,108 @@
     "id": "all",
     "name": "All Fireworks",
     "slug": "all",
-    "count": 36,
-    "icon": "Sparkles",
-    "tagline": "Explore our entire premium fireworks collection"
+    "description": "All Fireworks from Sri Natchiyar Crackers Sivakasi",
+    "image": "/assets/categories/ComboPack.png",
+    "order": 1,
+    "isActive": true
   },
   {
     "id": "sparklers",
     "name": "Sparklers",
     "slug": "sparklers",
-    "description": "Vibrant, smokeless, and glittering handheld sparks for all ages.",
-    "image": "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-amber-500/30 to-yellow-600/10",
-    "count": 8,
-    "icon": "Flame"
+    "description": "Vibrant, smokeless, and glittering handheld sparks for all ages (S.No 1 - 19).",
+    "image": "/assets/categories/sparkelers.png",
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "id": "chorsa-kurvi",
+    "name": "Chorsa & Kurvi",
+    "slug": "chorsa-kurvi",
+    "description": "Traditional rhythmic crackling chorsas and heritage kurvi crackers (S.No 20 - 25).",
+    "image": "/assets/categories/bijili.png",
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "id": "twinkling-pencils",
+    "name": "Twinkling & Pencils",
+    "slug": "twinkling-pencils",
+    "description": "Sparkling silver fountains and pencil flares showering long golden sparks (S.No 26 - 29).",
+    "image": "/assets/categories/sparkelers.png",
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "id": "bijli-sound",
+    "name": "Bijli & Sound",
+    "slug": "bijli-sound",
+    "description": "High-octane sound crackers, Titanic, Jurassic, and fast-burst bijili packs (S.No 30 - 37).",
+    "image": "/assets/categories/bijili.png",
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "id": "bombs-rockets",
+    "name": "Bombs & Rockets",
+    "slug": "bombs-rockets",
+    "description": "Whistling ascending sky rockets, double sound, and thunder bombs (S.No 38 - 44).",
+    "image": "/assets/categories/rocket_crackers.png",
+    "order": 6,
+    "isActive": true
   },
   {
     "id": "flower-pots",
-    "name": "Flower Pots",
+    "name": "Flower Pots & Tins",
     "slug": "flower-pots",
-    "description": "Classic glittering conical fountains showering cascades of golden and silver stars.",
-    "image": "https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-orange-500/30 to-red-600/10",
-    "count": 6,
-    "icon": "Sparkle"
+    "description": "Glittering conical fountains and giant Ashok flower pots (S.No 45 - 48).",
+    "image": "/assets/categories/Flower_Pot.png",
+    "order": 7,
+    "isActive": true
   },
   {
-    "id": "ground-chakkars",
-    "name": "Ground Chakkars",
-    "slug": "ground-chakkars",
-    "description": "High-speed spinning wheels forming dazzling luminous circles on the ground.",
-    "image": "https://images.unsplash.com/photo-1531747056595-07f6cbbe10ad?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-yellow-500/30 to-amber-600/10",
-    "count": 5,
-    "icon": "Disc"
+    "id": "single-sound",
+    "name": "Single Sound & Walas",
+    "slug": "single-sound",
+    "description": "Giant aerial single sound shots and long celebration garland walas (S.No 62 - 72).",
+    "image": "/assets/categories/Ground_Chakkars.png",
+    "order": 8,
+    "isActive": true
   },
   {
-    "id": "aerial-shots",
-    "name": "Aerial Sky Shots",
-    "slug": "aerial-shots",
-    "description": "Multi-shot sky cakes and giant shells filling the night sky with thunderous colours.",
-    "image": "/assets/natchiyar_hero.jpg",
-    "gradient": "from-rose-500/30 to-red-700/10",
-    "count": 7,
-    "icon": "Rocket"
+    "id": "shots-set-outs",
+    "name": "Shots & Set Outs",
+    "slug": "shots-set-outs",
+    "description": "Multi-shot sky cakes, 12 to 240 celestial bursts, and grand set outs (S.No 73 - 85).",
+    "image": "/assets/categories/Fancy.png",
+    "order": 9,
+    "isActive": true
   },
   {
-    "id": "rockets",
-    "name": "Sky Rockets",
-    "slug": "rockets",
-    "description": "Swift ascending whistling rockets bursting into brilliant parachutes and double sounds.",
-    "image": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-red-600/30 to-amber-600/10",
-    "count": 4,
-    "icon": "Zap"
+    "id": "fancy-kids",
+    "name": "Fancy & Kids",
+    "slug": "fancy-kids",
+    "description": "Peacock fountains, drones, helicopters, sirens, and cheerful kids novelties (S.No 91 - 104).",
+    "image": "/assets/categories/ComboPack.png",
+    "order": 10,
+    "isActive": true
+  },
+  {
+    "id": "bank-new-items",
+    "name": "Bank & New Items",
+    "slug": "bank-new-items",
+    "description": "Latest 2026 trending innovations, colour smoke, ring cap guns, and money bank novelties (S.No 105 - 112).",
+    "image": "/assets/categories/ComboPack.png",
+    "order": 11,
+    "isActive": true
   },
   {
     "id": "gift-boxes",
-    "name": "Gift Boxes & Combos",
+    "name": "Gift Boxes",
     "slug": "gift-boxes",
-    "description": "Curated festival gift hampers packed with varieties for family celebrations.",
-    "image": "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-yellow-400/30 to-red-700/10",
-    "count": 6,
-    "icon": "Gift"
-  },
-  {
-    "id": "fancy-novelty",
-    "name": "Fancy Novelty & Kids",
-    "slug": "fancy-novelty",
-    "description": "Colourful drones, helicopters, sirens, whistling fountains, and peacock spinners.",
-    "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
-    "gradient": "from-purple-500/30 to-pink-600/10",
-    "count": 6,
-    "icon": "Star"
+    "description": "Curated 20 to 65 item luxury Diwali celebration hampers and family gift packs (S.No 113 - 117).",
+    "image": "/assets/categories/gift_box.png",
+    "order": 12,
+    "isActive": true
   }
 ]
-

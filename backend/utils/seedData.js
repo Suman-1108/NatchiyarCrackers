@@ -22,18 +22,20 @@ export const seedDatabase = async () => {
 
     // 1. Seed Categories
     const categoryCount = await Category.countDocuments();
-    if (categoryCount === 0 && fs.existsSync(categoriesPath)) {
-      const categoriesData = JSON.parse(fs.readFileSync(categoriesPath, 'utf-8'));
+    if (categoryCount < 12 && fs.existsSync(categoriesPath)) {
+      const categoriesData = JSON.parse(fs.readFileSync(categoriesPath, 'utf-8').replace(/^\uFEFF/, ''));
+      await Category.deleteMany({});
       await Category.insertMany(categoriesData);
       console.log(`✨ Seeded ${categoriesData.length} categories to MongoDB`);
     }
 
-    // 2. Seed Products
+    // 2. Seed Products (99 Full Sivakasi Wholesale Items)
     const productCount = await Product.countDocuments();
-    if (productCount === 0 && fs.existsSync(productsPath)) {
-      const productsData = JSON.parse(fs.readFileSync(productsPath, 'utf-8'));
+    if (productCount < 99 && fs.existsSync(productsPath)) {
+      const productsData = JSON.parse(fs.readFileSync(productsPath, 'utf-8').replace(/^\uFEFF/, ''));
+      await Product.deleteMany({});
       await Product.insertMany(productsData);
-      console.log(`✨ Seeded ${productsData.length} products to MongoDB`);
+      console.log(`✨ Seeded all ${productsData.length} official products to MongoDB`);
     }
 
     // 3. Seed Default Admin

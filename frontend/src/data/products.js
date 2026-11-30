@@ -1,6 +1,3 @@
-﻿// Official NATCHIYAR CRACKERS Sivakasi Price List 2026 (Flat 80% Discount)
-// 99 Verified Fireworks Varieties directly from Sivakasi Factory
-
 export const products = [
   {
     "id": "pm-1-7-cm-electric",
@@ -1204,7 +1201,7 @@ export const products = [
   },
   {
     "id": "pm-62-2-inch-single",
-    "no": 62,
+    "no": 49,
     "name": "2½ Inch Single",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1229,7 +1226,7 @@ export const products = [
   },
   {
     "id": "pm-63-2-inch-2p",
-    "no": 63,
+    "no": 50,
     "name": "2½ Inch 2P",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1254,7 +1251,7 @@ export const products = [
   },
   {
     "id": "pm-64-3-inch-single",
-    "no": 64,
+    "no": 51,
     "name": "3½ Inch Single",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1279,7 +1276,7 @@ export const products = [
   },
   {
     "id": "pm-65-twin-tamil",
-    "no": 65,
+    "no": 52,
     "name": "Twin Tamil",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1304,7 +1301,7 @@ export const products = [
   },
   {
     "id": "pm-66-24-dlx",
-    "no": 66,
+    "no": 53,
     "name": "24 DLX",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1329,7 +1326,7 @@ export const products = [
   },
   {
     "id": "pm-67-30-dlx",
-    "no": 67,
+    "no": 54,
     "name": "30 DLX",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1354,7 +1351,7 @@ export const products = [
   },
   {
     "id": "pm-68-100-dlx",
-    "no": 68,
+    "no": 55,
     "name": "100 DLX",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1379,7 +1376,7 @@ export const products = [
   },
   {
     "id": "pm-69-1000-wala",
-    "no": 69,
+    "no": 56,
     "name": "1000 Wala",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1404,7 +1401,7 @@ export const products = [
   },
   {
     "id": "pm-70-2000-wala",
-    "no": 70,
+    "no": 57,
     "name": "2000 Wala",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1429,7 +1426,7 @@ export const products = [
   },
   {
     "id": "pm-71-5000-wala",
-    "no": 71,
+    "no": 58,
     "name": "5000 Wala",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1454,7 +1451,7 @@ export const products = [
   },
   {
     "id": "pm-72-10000-wala",
-    "no": 72,
+    "no": 59,
     "name": "10000 Wala",
     "category": "single-sound",
     "categoryName": "Single Sound & Walas",
@@ -1479,7 +1476,7 @@ export const products = [
   },
   {
     "id": "pm-73-12-shot",
-    "no": 73,
+    "no": 60,
     "name": "12 Shot",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1504,7 +1501,7 @@ export const products = [
   },
   {
     "id": "pm-74-25-rangela",
-    "no": 74,
+    "no": 61,
     "name": "25 Rangela",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1529,7 +1526,7 @@ export const products = [
   },
   {
     "id": "pm-75-25-m-c",
-    "no": 75,
+    "no": 62,
     "name": "25 M/C",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1554,7 +1551,7 @@ export const products = [
   },
   {
     "id": "pm-76-25-tegard",
-    "no": 76,
+    "no": 63,
     "name": "25 Tegard",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1579,7 +1576,7 @@ export const products = [
   },
   {
     "id": "pm-77-30-shot",
-    "no": 77,
+    "no": 64,
     "name": "30 Shot",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1604,7 +1601,7 @@ export const products = [
   },
   {
     "id": "pm-78-50-shot-m-p",
-    "no": 78,
+    "no": 65,
     "name": "50 Shot M/P",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1629,7 +1626,7 @@ export const products = [
   },
   {
     "id": "pm-79-60-shot",
-    "no": 79,
+    "no": 66,
     "name": "60 Shot",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1654,7 +1651,7 @@ export const products = [
   },
   {
     "id": "pm-80-60-shot-special",
-    "no": 80,
+    "no": 67,
     "name": "60 Shot Special",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1679,7 +1676,7 @@ export const products = [
   },
   {
     "id": "pm-81-120-shot",
-    "no": 81,
+    "no": 68,
     "name": "120 Shot",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1704,7 +1701,7 @@ export const products = [
   },
   {
     "id": "pm-82-240-shot",
-    "no": 82,
+    "no": 69,
     "name": "240 Shot",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1729,7 +1726,7 @@ export const products = [
   },
   {
     "id": "pm-83-2-inch-set-out",
-    "no": 83,
+    "no": 70,
     "name": "2 Inch Set Out",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1754,7 +1751,7 @@ export const products = [
   },
   {
     "id": "pm-84-1-inch-single-set-out",
-    "no": 84,
+    "no": 71,
     "name": "1 Inch Single Set Out",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1779,7 +1776,7 @@ export const products = [
   },
   {
     "id": "pm-85-1-inch-out",
-    "no": 85,
+    "no": 72,
     "name": "1 Inch Out",
     "category": "shots-set-outs",
     "categoryName": "Shots & Set Outs",
@@ -1804,7 +1801,7 @@ export const products = [
   },
   {
     "id": "pm-91-dil-dil",
-    "no": 91,
+    "no": 73,
     "name": "Dil Dil",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1829,7 +1826,7 @@ export const products = [
   },
   {
     "id": "pm-92-apple",
-    "no": 92,
+    "no": 74,
     "name": "Apple",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1854,7 +1851,7 @@ export const products = [
   },
   {
     "id": "pm-93-photo-flash",
-    "no": 93,
+    "no": 75,
     "name": "Photo Flash",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1879,7 +1876,7 @@ export const products = [
   },
   {
     "id": "pm-94-drone",
-    "no": 94,
+    "no": 76,
     "name": "Drone",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1904,7 +1901,7 @@ export const products = [
   },
   {
     "id": "pm-95-helicopter",
-    "no": 95,
+    "no": 77,
     "name": "Helicopter",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1929,7 +1926,7 @@ export const products = [
   },
   {
     "id": "pm-96-peacock",
-    "no": 96,
+    "no": 78,
     "name": "Peacock",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1954,7 +1951,7 @@ export const products = [
   },
   {
     "id": "pm-97-butterfly",
-    "no": 97,
+    "no": 79,
     "name": "Butterfly",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -1979,7 +1976,7 @@ export const products = [
   },
   {
     "id": "pm-98-bada-peacock",
-    "no": 98,
+    "no": 80,
     "name": "Bada Peacock",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2004,7 +2001,7 @@ export const products = [
   },
   {
     "id": "pm-99-mini-siren",
-    "no": 99,
+    "no": 81,
     "name": "Mini Siren",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2029,7 +2026,7 @@ export const products = [
   },
   {
     "id": "pm-100-siren",
-    "no": 100,
+    "no": 82,
     "name": "Siren",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2054,7 +2051,7 @@ export const products = [
   },
   {
     "id": "pm-101-lila-majnu",
-    "no": 101,
+    "no": 83,
     "name": "Lila Majnu",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2079,7 +2076,7 @@ export const products = [
   },
   {
     "id": "pm-102-servant-big",
-    "no": 102,
+    "no": 84,
     "name": "Servant Big",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2104,7 +2101,7 @@ export const products = [
   },
   {
     "id": "pm-103-classic",
-    "no": 103,
+    "no": 85,
     "name": "Classic",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2129,7 +2126,7 @@ export const products = [
   },
   {
     "id": "pm-104-pogo-matches",
-    "no": 104,
+    "no": 86,
     "name": "Pogo Matches",
     "category": "fancy-kids",
     "categoryName": "Fancy & Kids",
@@ -2154,7 +2151,7 @@ export const products = [
   },
   {
     "id": "pm-105-black-money-2p",
-    "no": 105,
+    "no": 87,
     "name": "Black Money 2P",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2179,7 +2176,7 @@ export const products = [
   },
   {
     "id": "pm-106-money-bank-3p",
-    "no": 106,
+    "no": 88,
     "name": "Money Bank 3P",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2204,7 +2201,7 @@ export const products = [
   },
   {
     "id": "pm-107-cylinder-3p",
-    "no": 107,
+    "no": 89,
     "name": "Cylinder 3P",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2229,7 +2226,7 @@ export const products = [
   },
   {
     "id": "pm-108-fire-egg-siren",
-    "no": 108,
+    "no": 90,
     "name": "Fire Egg Siren",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2254,7 +2251,7 @@ export const products = [
   },
   {
     "id": "pm-109-stone-box",
-    "no": 109,
+    "no": 91,
     "name": "Stone Box",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2279,7 +2276,7 @@ export const products = [
   },
   {
     "id": "pm-110-3-colour-smoke",
-    "no": 110,
+    "no": 92,
     "name": "3 Colour Smoke",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2304,7 +2301,7 @@ export const products = [
   },
   {
     "id": "pm-111-sony-ring-cap-gun",
-    "no": 111,
+    "no": 93,
     "name": "Sony Ring Cap + Gun",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2329,7 +2326,7 @@ export const products = [
   },
   {
     "id": "pm-112-anaconda",
-    "no": 112,
+    "no": 94,
     "name": "Anaconda",
     "category": "bank-new-items",
     "categoryName": "Bank & New Items",
@@ -2354,7 +2351,7 @@ export const products = [
   },
   {
     "id": "pm-113-20-item-gift-box",
-    "no": 113,
+    "no": 95,
     "name": "20 Item Gift Box",
     "category": "gift-boxes",
     "categoryName": "Gift Boxes",
@@ -2379,7 +2376,7 @@ export const products = [
   },
   {
     "id": "pm-114-30-item-gift-box",
-    "no": 114,
+    "no": 96,
     "name": "30 Item Gift Box",
     "category": "gift-boxes",
     "categoryName": "Gift Boxes",
@@ -2404,7 +2401,7 @@ export const products = [
   },
   {
     "id": "pm-115-40-item-gift-box",
-    "no": 115,
+    "no": 97,
     "name": "40 Item Gift Box",
     "category": "gift-boxes",
     "categoryName": "Gift Boxes",
@@ -2429,7 +2426,7 @@ export const products = [
   },
   {
     "id": "pm-116-50-item-gift-box",
-    "no": 116,
+    "no": 98,
     "name": "50 Item Gift Box",
     "category": "gift-boxes",
     "categoryName": "Gift Boxes",
@@ -2454,7 +2451,7 @@ export const products = [
   },
   {
     "id": "pm-117-65-item-gift-box",
-    "no": 117,
+    "no": 99,
     "name": "65 Item Gift Box",
     "category": "gift-boxes",
     "categoryName": "Gift Boxes",
@@ -2480,66 +2477,18 @@ export const products = [
 ];
 
 export const categories = [
-  {
-    "id": "all",
-    "name": "All Fireworks",
-    "count": 99
-  },
-  {
-    "id": "sparklers",
-    "name": "Sparklers",
-    "count": 19
-  },
-  {
-    "id": "chorsa-kurvi",
-    "name": "Chorsa & Kurvi",
-    "count": 6
-  },
-  {
-    "id": "twinkling-pencils",
-    "name": "Twinkling & Pencils",
-    "count": 4
-  },
-  {
-    "id": "bijli-sound",
-    "name": "Bijli & Sound",
-    "count": 8
-  },
-  {
-    "id": "bombs-rockets",
-    "name": "Bombs & Rockets",
-    "count": 7
-  },
-  {
-    "id": "flower-pots",
-    "name": "Flower Pots & Tins",
-    "count": 4
-  },
-  {
-    "id": "single-sound",
-    "name": "Single Sound & Walas",
-    "count": 11
-  },
-  {
-    "id": "shots-set-outs",
-    "name": "Shots & Set Outs",
-    "count": 13
-  },
-  {
-    "id": "fancy-kids",
-    "name": "Fancy & Kids",
-    "count": 14
-  },
-  {
-    "id": "bank-new-items",
-    "name": "Bank & New Items",
-    "count": 8
-  },
-  {
-    "id": "gift-boxes",
-    "name": "Gift Boxes",
-    "count": 5
-  }
+  { id: 'all', name: 'All Fireworks', count: 99 },
+  { id: 'sparklers', name: 'Sparklers', count: 19 },
+  { id: 'chorsa-kurvi', name: 'Chorsa & Kurvi', count: 6 },
+  { id: 'twinkling-pencils', name: 'Twinkling & Pencils', count: 4 },
+  { id: 'bijli-sound', name: 'Bijli & Sound', count: 8 },
+  { id: 'bombs-rockets', name: 'Bombs & Rockets', count: 7 },
+  { id: 'flower-pots', name: 'Flower Pots & Tins', count: 4 },
+  { id: 'single-sound', name: 'Single Sound & Walas', count: 11 },
+  { id: 'shots-set-outs', name: 'Shots & Set Outs', count: 13 },
+  { id: 'fancy-kids', name: 'Fancy & Kids', count: 14 },
+  { id: 'bank-new-items', name: 'Bank & New Items', count: 8 },
+  { id: 'gift-boxes', name: 'Gift Boxes', count: 5 }
 ];
 
 export const getFeaturedProducts = () => products.filter(p => p.featured);
@@ -2548,3 +2497,5 @@ export const getProductsByCategory = (cat) => cat === 'all' ? products : product
 export const getRelatedProducts = (currentId, cat, limit = 4) => {
   return products.filter(p => p.id !== currentId && p.category === cat).slice(0, limit);
 };
+
+export default products;
