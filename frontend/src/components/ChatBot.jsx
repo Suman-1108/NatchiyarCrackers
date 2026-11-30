@@ -580,8 +580,8 @@ export const ChatBot = () => {
       {/* Normal Professional E-Commerce Chat Window */}
       {isOpen && (
         <div className="mb-3 w-[calc(100vw-32px)] sm:w-[390px] h-[480px] sm:h-[540px] max-h-[calc(100dvh-150px)] sm:max-h-[82vh] rounded-2xl bg-white border border-gray-200 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
-          {/* Header: Solid Festive Coral Red (No Gradients) */}
-          <div className="bg-[#EA2D52] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-[#D81F44]">
+          {/* Header: Solid Site Brand Green (No Gradients) */}
+          <div className="bg-[#0D5C3A] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0 shadow-sm border-b border-[#073822]">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="w-10 h-10 rounded-full bg-white p-1 flex items-center justify-center shadow-xs">
@@ -591,7 +591,7 @@ export const ChatBot = () => {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#22C55E] border-2 border-[#EA2D52] rounded-full"></span>
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#22C55E] border-2 border-[#0D5C3A] rounded-full"></span>
               </div>
 
               <div>
@@ -603,7 +603,7 @@ export const ChatBot = () => {
                     AI
                   </span>
                 </div>
-                <p className="text-[11px] text-rose-100 font-medium mt-0.5 leading-none">
+                <p className="text-[11px] text-emerald-200 font-medium mt-0.5 leading-none">
                   Online • Sivakasi Factory Direct Support
                 </p>
               </div>
@@ -641,7 +641,7 @@ export const ChatBot = () => {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-2xs ${
                     msg.sender === 'user'
-                      ? 'bg-[#EA2D52] text-white rounded-br-xs'
+                      ? 'bg-[#0D5C3A] text-white rounded-br-xs'
                       : 'bg-white border border-gray-200 text-gray-800 rounded-bl-xs'
                   }`}
                 >
@@ -791,12 +791,12 @@ export const ChatBot = () => {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask about crackers, prices, delivery..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#EA2D52] focus:ring-1 focus:ring-[#EA2D52]"
+              className="flex-1 px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#0D5C3A] focus:ring-1 focus:ring-[#0D5C3A]"
             />
             <button
               type="submit"
               disabled={!inputValue.trim()}
-              className="p-2 rounded-xl bg-[#EA2D52] hover:bg-[#D81F44] text-white disabled:opacity-40 disabled:hover:bg-[#EA2D52] transition-colors shadow-2xs cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-[#0D5C3A] hover:bg-[#073822] text-white disabled:opacity-40 disabled:hover:bg-[#0D5C3A] transition-colors shadow-2xs cursor-pointer shrink-0"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />
@@ -813,7 +813,7 @@ export const ChatBot = () => {
             href={`tel:${STORE_PHONE}`}
             aria-label="Call Sri Natchiyar Sivakasi Hotline: 9994100905"
             title="Call Sivakasi Desk: 99941 00905"
-            className="flex items-center justify-center w-12 h-12 rounded-full bg-[#EA2D52] hover:bg-[#D81F44] text-white shadow-[0_4px_18px_rgba(234,45,82,0.35)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
+            className="flex items-center justify-center w-12 h-12 rounded-full bg-[#0D5C3A] hover:bg-[#073822] text-white shadow-[0_4px_18px_rgba(13,92,58,0.35)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
           >
             <Phone className="w-5 h-5 text-white stroke-[2.2]" />
             <span className="sr-only">Call Sivakasi Desk</span>
@@ -824,12 +824,12 @@ export const ChatBot = () => {
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Sri Natchiyar Fireworks Assistant Chat"
-          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#EA2D52] hover:bg-[#D81F44] text-white shadow-[0_6px_25px_rgba(234,45,82,0.4)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
+          className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#0D5C3A] hover:bg-[#073822] text-white shadow-[0_6px_25px_rgba(13,92,58,0.4)] transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer"
         >
           {/* Unread indicator */}
           {hasUnread && !isOpen && (
             <span className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
-              <span className="w-1.5 h-1.5 bg-[#EA2D52] rounded-full"></span>
+              <span className="w-1.5 h-1.5 bg-[#0D5C3A] rounded-full"></span>
             </span>
           )}
 
