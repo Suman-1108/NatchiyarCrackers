@@ -10,7 +10,7 @@ router.get('/status', (req, res) => {
   res.json({
     success: true,
     status: 'ONLINE',
-    aiEngine: isGeminiConfigured ? 'Google Gemini 1.5 Flash Generative AI' : 'Sri Natchiyar Semantic AI Engine',
+    aiEngine: isGeminiConfigured ? 'Google Gemini Flash Generative AI' : 'Sri Natchiyar Semantic AI Engine',
     isGeminiConfigured
   });
 });

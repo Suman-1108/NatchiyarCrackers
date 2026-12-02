@@ -46,7 +46,7 @@ export const runSemanticAiEngine = (query, catalog, cartInfo = {}) => {
   ) {
     return {
       reply: `Vanakkam! 🙏 Welcome to Sri Natchiyar Crackers (ஸ்ரீ நாச்சியார் பட்டாசு கடை), Sivakasi!\n\nI am your AI Personal Fireworks Shopping Advisor. I can help you with:\n• Finding perfect sparklers, flower pots, sky shots, or gift boxes\n• Festival recommendations for kids & families\n• Budget shopping (e.g. "crackers under ₹1000")\n• Direct factory wholesale prices (80% flat discount)\n• Transport delivery status across Tamil Nadu & India\n\nWhat are you planning for your celebration today?`,
-      products: catalog.filter(p => [1, 20, 27, 95].includes(p.no)).slice(0, 4),
+      products: catalog.filter(p => [1, 46, 60, 95].includes(p.no)).slice(0, 4),
       actionType: 'link',
       actionText: 'Browse Full Catalogue →',
       actionUrl: '/products'
@@ -212,7 +212,7 @@ export const runSemanticAiEngine = (query, catalog, cartInfo = {}) => {
     q.includes('temple') || q.includes('thiruvizha') || q.includes('kalyanam') ||
     q.includes('தீபாவளி')
   ) {
-    const festivalPicks = catalog.filter(p => [20, 27, 47, 95].includes(p.no));
+    const festivalPicks = catalog.filter(p => [1, 46, 60, 95].includes(p.no));
     return {
       reply: `🎉 Festive & Celebration Recommendations:\n\nFor major celebrations like Diwali, Weddings, and Temple Festivals, we recommend starting with an assortment of:\n1. 15cm/30cm Color Sparklers for guests\n2. Deluxe & Ashoka Flower Pots for evening grandeur\n3. 12-Shot or 30-Shot Aerial Multishots for night sky illumination\n4. Red Bijili / Chorsa for celebratory pooja beats\n\nCheck out these top festival picks:`,
       products: festivalPicks.length > 0 ? festivalPicks : catalog.slice(0, 4),
@@ -330,11 +330,63 @@ export const runSemanticAiEngine = (query, catalog, cartInfo = {}) => {
   // 18. INTELLIGENT DEFAULT FALLBACK
   return {
     reply: `Thank you for your question! As your Sivakasi Fireworks Advisor, I can help you find any crackers, recommend festival packs, calculate orders with 80% discount, or coordinate transport delivery.\n\nTry asking me:\n• "Suggest crackers for kids under 1000"\n• "Show me loud bombs and sound crackers"\n• "Sparklers varieties and prices"\n• "Minimum order and delivery to Chennai"\n• "Maharaja Gift Box details"`,
-    products: catalog.filter(p => [1, 20, 27, 95].includes(p.no)).slice(0, 4),
+    products: catalog.filter(p => [1, 46, 60, 95].includes(p.no)).slice(0, 4),
     actionType: 'link',
     actionText: 'Browse Full 2026 Catalogue →',
     actionUrl: '/products'
   };
+};
+
+const GEMINI_MODELS = [
+  'gemini-flash-lite-latest',
+  'gemini-3.5-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-flash-latest'
+];
+
+const parseGeminiJson = (rawText) => {
+  const cleaned = rawText
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(cleaned);
+};
+
+const callGeminiWithFallback = async (apiKey, requestBody) => {
+  let lastError = null;
+  for (const model of GEMINI_MODELS) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody)
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (candidateText) {
+          return { model, parsed: parseGeminiJson(candidateText) };
+        }
+        lastError = `Empty response from ${model}`;
+      } else {
+        const errText = await response.text();
+        lastError = `${response.status} (${model}): ${errText}`;
+      }
+    } catch (err) {
+      lastError = `${model}: ${err.message}`;
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+  throw new Error(lastError || 'All Gemini models failed');
 };
 
 /**
@@ -349,6 +401,13 @@ export const processAiChat = async ({ message, history = [], cartInfo = {} }) =>
   // Mode 1: Real Generative AI via Google Gemini
   if (apiKey && apiKey.trim() !== '') {
     try {
+      const catalogSummary = catalog
+        .map(p => `#${p.no}: ${p.name} | ${p.categoryName} | ${p.packSize || '1 Box'} | Price ₹${p.price} (MRP ₹${p.mrp})${p.availability === 'In Stock' ? '' : ' [Out of Stock]'}`)
+        .join('\n');
+
+      const totalCartCount = cartInfo.totalItemsCount || 0;
+      const subtotal = cartInfo.subtotal || 0;
+
       const systemPrompt = `You are "Sri Natchiyar AI", the senior fireworks shopping advisor for Sri Natchiyar Crackers (ஸ்ரீ நாச்சியார் பட்டாசு கடை), Sivakasi, Tamil Nadu.
 
 Store Facts & Policies:
@@ -357,16 +416,21 @@ Store Facts & Policies:
 3. Deliveries take 2 to 4 days via licensed parcel transport godowns across Tamil Nadu (Chennai, Madurai, Coimbatore, Trichy, Salem, Tirunelveli, Erode, Vellore, etc.) and Pan-India. Tracking LR provided.
 4. 100% legal PESO Green Crackers with CSIR-NEERI QR codes.
 5. Phones: 99941 00905 / 94427 01264 / 93637 79531. WhatsApp: +91 99941 00905.
-6. Catalog: 99 varieties of sparklers, flower pots, chakkars, aerial sky shots, sound crackers, and gift boxes.
+6. Customer Cart Status: ${totalCartCount} items, Subtotal ₹${subtotal}.
+
+Live Catalog (${catalog.length} items):
+${catalogSummary}
 
 Guidelines:
 - Tone: Warm, respectful, authentic Indian festive advisor. Use polite greetings (Vanakkam / Deepavali greetings).
 - Languages: Answer fluently in the customer's language (English, Tamil தமிழ், or Tanglish).
-- Whenever you recommend specific fireworks, mention the S.No and the discounted price (e.g., S.No 1: 7 CM Electric Sparklers at ₹10, S.No 20: Big Flower Pots at ₹50).
+- Only recommend products that exist in the Live Catalog above and are In Stock. Mention the exact S.No and discounted price (e.g., S.No 1: 7 CM Electric at ₹10, S.No 46: Flower Pot Big at ₹75).
+- Include up to 4 most relevant S.No integers in "recommendedProductNos" when recommending products, or [] when not needed.
+- For "actionType": use "link" with "actionUrl" like "/products", "/products?category=sparklers", or "/checkout" when recommending products; use "whatsapp" with "https://wa.me/919994100905" or "call" only when the user asks to contact support.
 - You MUST respond strictly in valid JSON format matching this schema:
 {
   "reply": "Your friendly, comprehensive advice string here...",
-  "recommendedProductNos": [1, 2, 20],
+  "recommendedProductNos": [1, 2, 46],
   "actionType": "link" | "call" | "whatsapp" | "info",
   "actionText": "Optional button text",
   "actionUrl": "Optional relative or absolute link"
@@ -376,10 +440,13 @@ Guidelines:
       const contents = [];
       if (Array.isArray(history)) {
         for (const item of history.slice(-6)) {
-          contents.push({
-            role: item.role === 'assistant' || item.role === 'model' ? 'model' : 'user',
-            parts: [{ text: item.content || item.text || '' }]
-          });
+          const text = item.content || item.text || '';
+          if (text) {
+            contents.push({
+              role: item.role === 'assistant' || item.role === 'model' ? 'model' : 'user',
+              parts: [{ text }]
+            });
+          }
         }
       }
       contents.push({
@@ -387,47 +454,32 @@ Guidelines:
         parts: [{ text: message }]
       });
 
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents,
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            generationConfig: {
-              temperature: 0.7,
-              maxOutputTokens: 1000,
-              responseMimeType: 'application/json'
-            }
-          })
+      const { model, parsed } = await callGeminiWithFallback(apiKey, {
+        contents,
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 1500,
+          responseMimeType: 'application/json'
         }
-      );
+      });
 
-      if (response.ok) {
-        const data = await response.json();
-        const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (candidateText) {
-          const parsed = JSON.parse(candidateText);
-          const recNos = Array.isArray(parsed.recommendedProductNos) ? parsed.recommendedProductNos : [];
-          const matchedProducts = catalog.filter(p => recNos.includes(p.no)).slice(0, 4);
+      const recNos = Array.isArray(parsed.recommendedProductNos)
+        ? parsed.recommendedProductNos.map(Number)
+        : [];
+      const matchedProducts = catalog.filter(p => recNos.includes(p.no)).slice(0, 4);
 
-          return {
-            success: true,
-            aiEngine: 'Google Gemini 1.5 Generative AI',
-            reply: parsed.reply,
-            products: matchedProducts,
-            actionType: parsed.actionType || 'link',
-            actionText: parsed.actionText || 'Browse Catalogue →',
-            actionUrl: parsed.actionUrl || '/products'
-          };
-        }
-      } else {
-        const errText = await response.text();
-        console.warn('[Gemini API Error] Falling back to Semantic Engine:', response.status, errText);
-      }
+      return {
+        success: true,
+        aiEngine: `Google Gemini (${model})`,
+        reply: parsed.reply,
+        products: matchedProducts,
+        actionType: parsed.actionType || 'link',
+        actionText: parsed.actionText || 'Browse Catalogue →',
+        actionUrl: parsed.actionUrl || '/products'
+      };
     } catch (geminiErr) {
-      console.warn('[Gemini Exception] Falling back to Semantic Engine:', geminiErr.message);
+      console.warn('[Gemini API Error] Falling back to Semantic Engine:', geminiErr.message);
     }
   }
 
